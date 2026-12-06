@@ -1,10 +1,13 @@
 package com.snapglass.coreui.components
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -15,6 +18,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,10 +51,10 @@ fun GlassBottomNavBar(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 16.dp)
-            .height(72.dp)
-            .liquidGlass(settings, cornerRadius = 36.dp),
-        horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceEvenly,
+            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .height(76.dp)
+            .liquidGlass(settings, cornerRadius = 38.dp),
+        horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically
     ) {
         items.forEach { item ->
@@ -63,11 +67,12 @@ fun GlassBottomNavBar(
             if (item.isCameraTab) {
                 Box(
                     modifier = Modifier
-                        .size(56.dp)
+                        .weight(1f)
+                        .padding(vertical = 5.dp)
                         .clip(CircleShape)
                         .background(
-                            if (selected) settings.accent.copy(alpha = 0.9f)
-                            else settings.accent.copy(alpha = 0.55f),
+                            if (selected) settings.accent.copy(alpha = 0.92f)
+                            else settings.accent.copy(alpha = 0.48f),
                             CircleShape
                         )
                         .clickable(
@@ -79,24 +84,36 @@ fun GlassBottomNavBar(
                     Icon(
                         imageVector = item.icon,
                         contentDescription = item.label,
-                        tint = settings.background
+                        tint = settings.background,
+                        modifier = Modifier.size(26.dp)
                     )
                 }
             } else {
-                Box(
+                Column(
                     modifier = Modifier
-                        .size(44.dp)
+                        .weight(1f)
+                        .height(64.dp)
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null
                         ) { onItemSelected(item.route) },
-                    contentAlignment = Alignment.Center
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
                 ) {
                     Icon(
                         imageVector = item.icon,
                         contentDescription = item.label,
-                        tint = tint
+                        tint = tint,
+                        modifier = Modifier.size(22.dp)
                     )
+                    AnimatedVisibility(visible = selected) {
+                        Text(
+                            text = item.label,
+                            color = settings.onSurface,
+                            style = MaterialTheme.typography.labelSmall,
+                            maxLines = 1
+                        )
+                    }
                 }
             }
         }
